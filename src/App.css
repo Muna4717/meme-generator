@@ -1,38 +1,326 @@
-.App {
-  text-align: center;
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', sans-serif;
 }
 
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
-}
-
-.App-header {
-  background-color: #282c34;
+body {
   min-height: 100vh;
+  background: #0d0d0d;
+  color: #e8e8e8;
+  padding: 1.5rem 1rem;
+}
+
+.app {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* ── HEADER ── */
+header {
+  text-align: center;
+  padding: 2.5rem 2rem;
+  margin-bottom: 2rem;
+  border-bottom: 1px solid #1e1e1e;
+  position: relative;
+}
+
+header h1 {
+  font-size: 2.8rem;
+  font-weight: 900;
+  color: #fff;
+  letter-spacing: -1px;
+  margin-bottom: 0.4rem;
+}
+
+header p {
+  color: #444;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 5px;
+}
+
+/* ── MAIN LAYOUT ── */
+.main {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+}
+
+/* ── PANELS ── */
+.panel {
+  background: #141414;
+  border-radius: 4px;
+  padding: 1.5rem;
+  border: 1px solid #1e1e1e;
+}
+
+.panel h2 {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  color: #555;
+  margin-bottom: 1rem;
+  padding-bottom: 0.8rem;
+  border-bottom: 1px solid #1e1e1e;
+}
+
+.panel h3 {
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: #444;
+  margin-bottom: 0.8rem;
+  margin-top: 1.2rem;
+}
+
+/* ── SEARCH ── */
+.search {
+  width: 100%;
+  padding: 0.7rem 1rem;
+  background: #0d0d0d;
+  border: 1px solid #1e1e1e;
+  border-radius: 2px;
+  color: #e8e8e8;
+  font-size: 0.88rem;
+  outline: none;
+  margin-bottom: 1rem;
+  transition: border 0.2s;
+}
+
+.search::placeholder {
+  color: #333;
+}
+
+.search:focus {
+  border-color: #e8e8e8;
+}
+
+/* ── MEME GRID ── */
+.meme-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.5rem;
+  max-height: 500px;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+
+.meme-grid::-webkit-scrollbar {
+  width: 3px;
+}
+
+.meme-grid::-webkit-scrollbar-track {
+  background: #0d0d0d;
+}
+
+.meme-grid::-webkit-scrollbar-thumb {
+  background: #333;
+  border-radius: 2px;
+}
+
+.meme-thumb {
+  cursor: pointer;
+  border-radius: 2px;
+  overflow: hidden;
+  border: 1px solid #1e1e1e;
+  transition: all 0.2s;
+  background: #0d0d0d;
+}
+
+.meme-thumb:hover {
+  border-color: #444;
+}
+
+.meme-thumb.active {
+  border-color: #e8e8e8;
+}
+
+.meme-thumb img {
+  width: 100%;
+  height: 75px;
+  object-fit: cover;
+  filter: grayscale(20%);
+  transition: filter 0.2s;
+}
+
+.meme-thumb:hover img,
+.meme-thumb.active img {
+  filter: grayscale(0%);
+}
+
+.meme-thumb p {
+  font-size: 0.62rem;
+  color: #444;
+  padding: 0.3rem;
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ── RIGHT PANEL ── */
+.preview {
+  margin-bottom: 1.2rem;
+  text-align: center;
+  background: #0d0d0d;
+  border: 1px solid #1e1e1e;
+  border-radius: 2px;
+  padding: 1rem;
+}
+
+.preview img {
+  max-width: 100%;
+  max-height: 180px;
+  object-fit: contain;
+  border-radius: 2px;
+}
+
+.meme-name {
+  color: #333;
+  font-size: 0.75rem;
+  margin-top: 0.5rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.right-panel input {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  margin-bottom: 0.8rem;
+  background: #0d0d0d;
+  border: 1px solid #1e1e1e;
+  border-radius: 2px;
+  color: #e8e8e8;
+  font-size: 0.88rem;
+  outline: none;
+  transition: border 0.2s;
+}
+
+.right-panel input:focus {
+  border-color: #e8e8e8;
+}
+
+.right-panel input::placeholder {
+  color: #333;
+}
+
+/* ── SOUNDS ── */
+.sounds {
   display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  font-size: calc(10px + 2vmin);
-  color: white;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1.2rem;
 }
 
-.App-link {
-  color: #61dafb;
+.sound-btn {
+  padding: 0.4rem 0.9rem;
+  background: transparent;
+  color: #444;
+  border: 1px solid #1e1e1e;
+  border-radius: 2px;
+  font-size: 0.75rem;
+  cursor: pointer;
+  transition: all 0.2s;
+  text-transform: uppercase;
+  letter-spacing: 1px;
 }
 
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
+.sound-btn:hover {
+  border-color: #555;
+  color: #e8e8e8;
+}
+
+.sound-btn.active {
+  border-color: #e8e8e8;
+  color: #e8e8e8;
+  background: rgba(255,255,255,0.05);
+}
+
+/* ── GENERATE BUTTON ── */
+.generate-btn {
+  width: 100%;
+  padding: 1rem;
+  background: #e8e8e8;
+  color: #0d0d0d;
+  border: none;
+  border-radius: 2px;
+  font-size: 0.85rem;
+  font-weight: 800;
+  cursor: pointer;
+  transition: all 0.2s;
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  margin-bottom: 1.5rem;
+}
+
+.generate-btn:hover {
+  background: #fff;
+  transform: translateY(-1px);
+}
+
+.generate-btn:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* ── RESULT ── */
+.result {
+  text-align: center;
+  animation: popIn 0.3s ease;
+  border-top: 1px solid #1e1e1e;
+  padding-top: 1.5rem;
+}
+
+@keyframes popIn {
+  from { opacity: 0; transform: scale(0.95); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+.result h3 {
+  color: #e8e8e8 !important;
+  margin-bottom: 1rem !important;
+  font-size: 0.75rem !important;
+  text-transform: uppercase !important;
+  letter-spacing: 3px !important;
+}
+
+.result img {
+  max-width: 100%;
+  border-radius: 2px;
+  margin-bottom: 1rem;
+  border: 1px solid #2a2a2a;
+}
+
+.download-btn {
+  padding: 0.7rem 2rem;
+  background: transparent;
+  color: #e8e8e8;
+  border: 1px solid #333;
+  border-radius: 2px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+
+.download-btn:hover {
+  background: #e8e8e8;
+  color: #0d0d0d;
+  border-color: #e8e8e8;
+}
+
+/* ── RESPONSIVE ── */
+@media (max-width: 768px) {
+  .main {
+    grid-template-columns: 1fr;
   }
-  to {
-    transform: rotate(360deg);
+
+  header h1 {
+    font-size: 2rem;
   }
 }
